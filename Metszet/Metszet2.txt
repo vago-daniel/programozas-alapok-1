@@ -1,0 +1,40 @@
+using System;
+
+class Metszet2
+{
+    static void Main()
+    {
+        string[] categories = { "kaja", "lakhatas", "szorakozas" };
+        double[] expenses = new double[3];
+        double total = 0;
+
+        for (int i = 0; i < categories.Length; i++)
+        {
+            Console.WriteLine($"Költés {categories[i]}: ");
+            expenses[i] = double.Parse(Console.ReadLine());
+            total += expenses[i];
+        }
+
+        if (expenses[0] > 500)
+            Console.WriteLine("tul sokat koltesz kajara");
+        if (expenses[1] > 1500)
+            Console.WriteLine("tul sok a lakhatas");
+        if (expenses[2] > 300)
+            Console.WriteLine("tul sokat szorakozol");
+
+        Console.WriteLine($"\nTeljes kiadás: {total:F2}");
+
+        if (total < 1000)
+        {
+            Console.WriteLine("Sokat takarítasz meg, így tovább");
+        }
+        else if (total <= 3000)
+        {
+            Console.WriteLine("Atlagos koltekezo");
+        }
+        else
+        {
+            Console.WriteLine("Redukald a kolteseid");
+        }
+    }
+}

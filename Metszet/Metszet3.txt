@@ -1,0 +1,47 @@
+using System;
+
+class metszet3
+{
+    static void Main()
+    {
+        string[] categories = { "Fiction", "Non-Fiction", "Children" };
+        int[] quantities = new int[3];
+        double[] prices = new double[3];
+        double[] totalvalule = new double[3];
+        double totalinventoryvalue = 0;
+
+        for (int i = 0; i < categories.Length; i++)
+        {
+            Console.WriteLine($"Enter quantity for {categories[i]} books: ");
+            quantities[i] = int.Parse(Console.ReadLine());
+
+            Console.WriteLine($"Enter price for {categories[i]} books: ");
+            prices[i] = int.Parse(Console.ReadLine());
+
+            totalvalule[i] = quantities[i] * prices[i];
+            totalinventoryvalue += totalvalule[i];
+        }
+
+        for (int i = 0; i < categories.Length; i++)
+        {
+            if (quantities[i] > 10)
+                Console.WriteLine($"High inventory in {categories[i]}!");
+
+        }
+
+        Console.WriteLine($"\nTotal inventory value: {totalinventoryvalue:F2}");
+
+        if (totalinventoryvalue < 1000)
+        {
+            Console.WriteLine("Needs restock");
+        }
+        else if (totalinventoryvalue >= 5000)
+        {
+            Console.WriteLine("Resoult: Inventory is in good shape.");
+        }
+        else
+        {
+            Console.WriteLine("Inventory is very high");
+        }
+    }
+}

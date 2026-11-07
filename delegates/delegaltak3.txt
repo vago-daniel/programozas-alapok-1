@@ -1,0 +1,76 @@
+using System;
+
+namespace harmadikfeladat
+{
+    public delegate double NumberOperator(double input);
+
+    class Program3
+    {
+        public static double Square(double x)
+        {
+            return x * x;
+        }
+        public static double Root(double x)
+        {
+            return Math.Sqrt(x);
+        }
+
+        public static double Reciprok(double x)
+       
+        {
+            if (x == 0)
+            {
+                Console.WriteLine("Nem lehet 0-val osztani");
+                return double.NaN;
+            }
+            return 1 / x;
+        }
+
+        static void Main()
+        {
+            Console.WriteLine("Szám Transzformátor");
+
+            Console.Write("Írj egy számot: ");
+            double inputNumber;
+
+            if (!double.TryParse(Console.ReadLine(), out inputNumber))
+            {
+                Console.WriteLine("Nem számot írtál, próbáld újra. ");
+                return;
+            }
+
+            Console.WriteLine("\nVálassz:");
+            Console.WriteLine("1: Négyzetre emelés");
+            Console.WriteLine("2: Gyökvonás");
+            Console.WriteLine("3: Reciprok");
+            Console.Write("Ezt választottad: ");
+            string choice = Console.ReadLine();
+
+            NumberOperator operation;
+
+            switch (choice)
+            {
+                case "1":
+                    operation = Square;
+                    break;
+
+                case "2":
+                    operation = Root;
+                    break;
+
+                case "3":
+                    operation = Reciprok;
+                    break;
+
+                default:
+                    Console.WriteLine("Nem érvényes választás ");
+                    return;
+            }
+
+            double resoult = operation(inputNumber);
+            Console.WriteLine($"\nVégeredmény: {resoult}");
+        }
+
+        
+    }
+}

@@ -1,0 +1,71 @@
+using System;
+
+namespace ConsoleApp3
+{
+    //Delegalt letrehozas
+    public delegate double Operation(double a, double b);
+    class Program
+    { //matek muveletek megadasa
+        public static double Add(double x, double y)
+        {
+            return x + y;
+        }
+        public static double Subtract(double x, double y)
+        {
+            return x - y;
+        }
+        public static double Multiply(double x, double y)
+        {
+            return x * y;
+        }
+        public static double Divide(double x, double y)
+        {
+            if (y == 0)
+            {
+                Console.WriteLine("Cant divide by zero");
+                return double.NaN;
+            }
+            return x / y;
+        }
+
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Szamologep");
+            Console.WriteLine("Ird be a szamot:");
+            double num1 = double.Parse(Console.ReadLine());
+            Console.WriteLine("Ird be a masodik szamot:");
+            double num2 = double.Parse(Console.ReadLine());
+
+            Console.WriteLine("\nVálassz műveletet");
+            Console.WriteLine("1 - Összeadás");
+            Console.WriteLine("2 - Kivonás");
+            Console.WriteLine("3 - Szorzás");
+            Console.WriteLine("4 - Osztás");
+            Console.Write("Ez a művelet legyen: ");
+            string choice = Console.ReadLine();
+
+            Operation op = null;
+
+            switch (choice)
+            {
+                case "1":
+                    op = Add;
+                    break;
+                case "2":
+                    op = Subtract;
+                    break;
+                case "3":
+                    op = Multiply;
+                    break;
+                case "4":
+                    op = Divide;
+                    break;
+                default:
+                    Console.WriteLine("Hibás választás");
+                    return;
+            }
+            double result = op(num1, num2);
+            Console.WriteLine($"\nEredmény: {result}");
+        }
+    }
+}

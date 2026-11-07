@@ -1,0 +1,95 @@
+using System;
+
+namespace Orokles
+{
+    class Vehicle
+    {
+        public string Brand { get; set; }
+        public int Year { get; set; }
+
+        public Vehicle(string brand, int year)
+        {
+            Brand = brand;
+            Year = year;
+        }
+
+        public virtual void DisplayInfo()
+        {
+            Console.WriteLine($"Vehicle brand: {Brand}, year: {Year}");
+        }
+    }
+
+    class Car : Vehicle
+    {
+        public int NumberOfDoors { get; set; }
+
+        public Car(string brand, int year, int doors) : base(brand, year)
+        {
+            NumberOfDoors = doors;
+
+        }
+
+        public override void DisplayInfo()
+        {
+            Console.WriteLine($"Car Brand: {Brand}, Year: {Year}, Number of doors: {NumberOfDoors} ");
+        }
+
+    }
+
+    class Motorcycle : Vehicle
+    {
+        public bool HasSideCar { get; set; }
+
+        public Motorcycle(string brand,int year, bool hasSideCar) : base(brand, year)
+        {
+            HasSideCar = hasSideCar;
+        }
+
+        public override void DisplayInfo()
+        {
+            string sidecarInfo = HasSideCar ? "has a sidecar" : "no sidecar";
+            Console.WriteLine($"Motorcycle brand: {Brand}, Year: {Year}, {sidecarInfo}");
+
+
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Enter details for da car: ");
+            Console.WriteLine("Brand: ");
+
+            string carBrand = Console.ReadLine();
+
+            Console.Write("Year: ");
+            int carYear = int.Parse(Console.ReadLine());
+            Console.Write("Number of doors: ");
+            int doors = int.Parse(Console.ReadLine());
+
+            Car userCar = new Car(carBrand, carYear, doors);
+
+            Console.WriteLine("Enter Motorcycle details: ");
+            Console.Write("Brand: ");
+            string motoBrand = Console.ReadLine();
+            Console.Write("Year: ");
+            int motoYear = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("Has a sidecar? (true/false): ");
+            bool hasSidecar = bool.Parse(Console.ReadLine());
+
+            Motorcycle userMotorcycle = new Motorcycle(motoBrand, motoYear, hasSidecar);
+
+            Console.WriteLine("\nVeicle info: ");
+
+            Vehicle vehicleRef;
+
+            vehicleRef = userCar;
+            vehicleRef.DisplayInfo();
+
+            vehicleRef = userMotorcycle;
+            vehicleRef.DisplayInfo();
+        }
+    }
+}

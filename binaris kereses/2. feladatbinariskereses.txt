@@ -1,0 +1,60 @@
+using System;
+
+class binariskereses2
+{
+    static void Main()
+    {
+        Console.Write("hany szamot szeretnel beirni?: ");
+        int n = int.Parse(Console.ReadLine());
+
+        int[] numbers = new int[n];
+
+        Console.WriteLine("Növekvőben a számok: ");
+
+        for (int i = 0; i < n; i++)
+        {
+            Console.WriteLine($"Szám: {i + 1}: ");
+            numbers[i] = int.Parse(Console.ReadLine());
+
+        }
+
+        Console.WriteLine("Mit keresel?: ");
+        int target = int.Parse(Console.ReadLine());
+
+        int left = 0;
+        int right = n - 1;
+        int foundindex = -1;
+
+        while (left <= right)
+        {
+            int mid = (left + right) / 2;
+
+            Console.WriteLine($"\nKözépső érték: {mid}, értéke = {numbers[mid]}");
+
+            if (numbers[mid] == target)
+            {
+                foundindex = mid;
+                break;
+            }
+
+            else if (numbers[mid] < target)
+            {
+                left = mid + 1;
+            }
+            else
+            {
+                right = mid + 1;
+            }
+        }
+
+        if (foundindex != -1)
+        {
+            Console.WriteLine($"\n a szám indexe: {foundindex}, pozíciója {foundindex + 1}");
+        }
+        else
+        {
+            Console.WriteLine("\nNem találta meg a számot a listában");
+        }
+
+    }
+}

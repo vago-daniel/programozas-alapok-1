@@ -1,0 +1,62 @@
+using System;
+
+namespace masodikfeladat
+{
+    public delegate string StringOperation(string input);
+
+    class Program2
+    {
+       public static string ToUpperCase(string input)
+        {
+            return input.ToUpper();
+        }
+        public static string ToLowerCase(string input)
+        {
+            return input.ToLower();
+        }
+        public static string ReverseString(string input)
+        {
+            char[] chars = input.ToCharArray();
+            Array.Reverse(chars);
+            return new string(chars);
+        }
+        static void Main()
+        {
+            Console.WriteLine("Szövegszerkesztő");
+            Console.WriteLine("Irj egy szöveget: ");
+            string message = Console.ReadLine();
+            Console.WriteLine("\nMelyiket szeretnéd?:");
+            Console.WriteLine("1: Átalakítás nagybetűssé");
+            Console.WriteLine("2: Átalakítás kisbetűssé");
+            Console.WriteLine("3: Fordítsd meg");
+            Console.Write("Ezt választottad: ");
+            string choice = Console.ReadLine();
+
+            StringOperation op;
+
+            switch (choice)
+            {
+                case "1":
+                    op = ToUpperCase;
+                    break;
+
+                case "2":
+                    op = ToLowerCase;
+                    break;
+
+                case "3":
+                    op = ReverseString;
+                    break;
+
+                default:
+                    Console.WriteLine("Nem jó választás");
+                    return;
+
+
+            }
+
+            string resoult = op(message);
+            Console.WriteLine($"\n Végeredmény: {resoult}");
+        }
+    }
+}

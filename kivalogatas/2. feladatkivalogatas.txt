@@ -1,0 +1,35 @@
+using System;
+
+class kivalogatas2
+{
+    static void Main()
+    {
+        Console.WriteLine("Teszt eredményed: ");
+        int score = int.Parse(Console.ReadLine());
+
+        if (score < 0 || score > 100)
+        {
+            Console.WriteLine("Helytelen pontszám");
+        }
+        else if (score >= 90)
+        {
+            Console.WriteLine("5-ös");
+        }
+        else if (score >= 80)
+        {
+            Console.WriteLine("4-es");
+        }
+        else if (score >= 70)
+        {
+            Console.WriteLine("3-mas");
+        }
+        else if (score >= 60)
+        {
+            Console.WriteLine("2-es");
+        }
+        else if (score < 60)
+        {
+            Console.WriteLine("1-es");
+        }
+    }
+}

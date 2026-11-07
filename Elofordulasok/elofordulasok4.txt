@@ -1,0 +1,36 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Elofordulasok4
+{
+    static void Main()
+    {
+        Console.WriteLine("adj meg számokat szóközzel vagy vesszővel elválasztva: ");
+        string input = Console.ReadLine();
+
+        List<int> szamok = input
+            .Split(new char[] { ' ', ',' }, StringSplitOptions.RemoveEmptyEntries)
+            .Select(sz => int.Parse(sz))
+            .ToList();
+
+        Dictionary<int, int> elofordulasok = new Dictionary<int, int>();
+
+        foreach ( int szam in szamok)
+        {
+            if (elofordulasok.ContainsKey(szam))
+            {
+                elofordulasok[szam]++;
+            }
+            else
+            {
+                elofordulasok[szam] = 1;
+            }
+        }
+        Console.WriteLine("\nSzám előfordulások: ");
+        foreach (var par in elofordulasok)
+        {
+            Console.WriteLine($"{par.Key}: {par.Value}");
+        }
+    }
+}

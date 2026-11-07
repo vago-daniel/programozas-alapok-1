@@ -1,0 +1,82 @@
+using System;
+
+class Node
+{
+    public string Data;
+    public Node Left, Right;
+
+    public Node(string data)
+    {
+        Data = data;
+        Left = Right = null;
+    }
+}
+
+class BinarySearchTree
+{
+    public Node Root;
+
+    public void Insert(string value)
+    {
+        Root = InsertRecursive(Root, value);
+    }
+
+    private Node InsertRecursive(Node root, string value)
+    {
+        if (root == null)
+        {
+            return new Node(value);
+        }
+
+        if (string.Compare(value, root.Data, StringComparison.OrdinalIgnoreCase) < 0)
+        {
+            root.Left = InsertRecursive(root.Left, value);
+        }
+        else if (string.Compare(value, root.Data, StringComparison.OrdinalIgnoreCase) > 0)
+        {
+            root.Right = InsertRecursive(root.Right, value);
+        }
+
+        return root;
+    }
+
+    public void Inorder(Node root)
+    {
+        if (root != null)
+        {
+            Inorder(root.Left);
+            Console.WriteLine(root.Data);
+            Inorder(root.Right);
+        }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        BinarySearchTree bst = new BinarySearchTree();
+        Console.WriteLine("Enter names to insert into the BST. Type end to finish: ");
+
+        while (true)
+        {
+            Console.WriteLine("Enter name or end: ");
+            string input = Console.ReadLine();
+
+            if (input.ToLower() == "end")
+                break;
+
+            if (!string.IsNullOrWhiteSpace(input))
+            {
+                bst.Insert(input);
+            }
+            else
+            {
+                Console.WriteLine("Invalid name");
+            }
+        }
+
+        Console.WriteLine("\nNames in sorted order: ");
+        bst.Inorder(bst.Root);
+    }
+}

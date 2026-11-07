@@ -1,0 +1,136 @@
+using System;
+using System.ComponentModel.Design.Serialization;
+using System.Runtime.CompilerServices;
+
+class Node
+{
+    public int Data;
+    public Node Left, Right;
+
+    public Node(int value)
+    {
+        Data = value;
+        Left = Right = null;
+    }
+
+
+}
+
+class BinaryTreeSearch
+{
+    public Node Root;
+    public void Insert(int value)
+    {
+        Root = InsertRecursive(Root, value);
+    }
+
+    private Node InsertRecursive(Node root, int value)
+    {
+        if (root == null)
+        {
+            return new Node(value);
+        }
+
+        if (value < root.Data)
+        {
+            root.Left = InsertRecursive(root.Left, value);
+        }
+        else if (value > root.Data)
+            root.Right = InsertRecursive(root.Right, value);
+
+        return root;
+    }
+
+    public void Delete(int value)
+    {
+        Root = DeleteRecursive(Root, value);
+    }
+
+    private Node DeleteRecursive(Node root, int value)
+    {
+        if (root == null)
+            return null;
+
+        if (value < root.Data)
+            root.Left = DeleteRecursive(root.Left, value);
+        else if (value > root.Data)
+            root.Right = DeleteRecursive(root.Right, value);
+        else
+        {
+            if (root.Left == null && root.Right == null)
+            {
+                return null;
+            }
+
+            if (root.Left == null)
+                return root.Right;
+            else if (root.Right == null)
+                return root.Left;
+
+            Node minNode = FindMin(root.Right);
+            root.Data = minNode.Data;
+            Root.Right = DeleteRecursive(root.Right, minNode.Data);
+        }
+
+        return root;
+    }
+
+    private Node FindMin(Node root)
+    {
+        while (root.Left != null)
+            root = root.Left;
+        return root;
+    }
+
+    public void Inorder(Node root)
+    {
+        if (root == null) return;
+        Inorder(root.Left);
+        Console.Write(root.Data + " ");
+        Inorder(root.Right);
+    }
+
+    public void FreeTree()
+    {
+        Root = null;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        BinaryTreeSearch bst = new BinaryTreeSearch();
+
+        Console.WriteLine("Enter numbers to insert into the Binary Search Tree (space inbetween): ");
+        string input = Console.ReadLine();
+        string[] numbers = input.Split(' ');
+
+        foreach (string number in numbers)
+        {
+            if (int.TryParse(number, out int value))
+                bst.Insert(value);
+        }
+
+        Console.WriteLine("\n Inorder traversal of the BST: ");
+        bst.Inorder(bst.Root);
+
+        Console.WriteLine("\n\nEnter a value t odelete from tree: ");
+        int toDelete = int.Parse(Console.ReadLine());
+        bst.Delete(toDelete);
+
+        Console.WriteLine("\nInorder traversal after deletion: ");
+        bst.Inorder(bst.Root);
+
+        Console.WriteLine("\n\nDo you want to delete (free) the entire tree?");
+        string answer = Console.ReadLine();
+        if (answer.ToLower() == "yes")
+        {
+            bst.FreeTree();
+            Console.WriteLine(" The entire tree has been wiped");
+        }
+
+        Console.WriteLine("\nFinal inorder transversal: ");
+        bst.Inorder(bst.Root);
+    }
+}

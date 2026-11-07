@@ -1,0 +1,30 @@
+using System;
+using System.Collections.Generic;
+
+class elofordulas3
+{
+    static void Main()
+    {
+        List<int> szamok = new List<int> { 5, 3, 5, 2, 3, 5, 1, 2 };
+        Dictionary<int, int> elofordulasok = new Dictionary<int, int>();
+
+        foreach (int szam in szamok)
+        {
+            if (elofordulasok.ContainsKey(szam))
+            {
+                elofordulasok[szam]++;
+            }
+            else
+            {
+                elofordulasok[szam] = 1;
+
+            }
+
+        }
+        Console.WriteLine("szamelofordulasok: ");
+        foreach (var par in elofordulasok)
+        {
+            Console.WriteLine($"{par.Key}: {par.Value}");
+        }
+    }
+}

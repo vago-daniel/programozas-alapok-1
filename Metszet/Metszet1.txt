@@ -1,0 +1,50 @@
+using System;
+using System.Transactions;
+
+class Metszet1
+{
+    static void Main()
+    {
+        int[] marks = new int[3];
+        int total = 0;
+        bool hasFailed = false;
+
+        for (int i = 0; i < 3; i++)
+        {
+            Console.Write($"Pontok {i + 1}: ");
+            marks[i] = int.Parse(Console.ReadLine());
+
+            if (marks[i] < 40)
+            {
+                hasFailed = true;
+            }
+
+            total += marks[i];
+        }
+
+        double average = total / 3.0;
+
+        Console.WriteLine($"\n Átlag: {average:F2}");
+
+        if (hasFailed)
+        {
+            Console.WriteLine("Megbuktal");
+        }
+        else if (average >= 90)
+        {
+            Console.WriteLine("Érdemjegy: 5");
+        }
+        else if (average >= 75)
+        {
+            Console.WriteLine("Érdemjegy: 4");
+        }
+        else if (average >= 60)
+        {
+            Console.WriteLine("Érdemjegy: 3");
+        }
+        else
+        {
+            Console.WriteLine("Érdemjegy: 2");
+        }
+    }
+}

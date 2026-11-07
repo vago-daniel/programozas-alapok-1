@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+
+class BTreeNode
+{
+    public int[] Keys;
+    public int T;
+    public BTreeNode[] Children;
+    public int KeyCount;
+    public bool IsLeaf;
+
+    public BTreeNode(int t, bool isLeaf)
+    {
+        T = t;
+        IsLeaf = isLeaf;
+        Keys = new int[2 * T - 1];
+        Children = new BTreeNode[2 * T];
+        KeyCount = 0;
+    }
+
+    public void Transverse()
+    {
+        for (int i = 0; i < KeyCount; i++)
+        {
+            if (!IsLeaf)
+                Children[i].Transverse();
+            Console.Write(Keys[i] + " ");
+        }
+
+        if (!IsLeaf)
+            Children[KeyCount].Transverse();
+    }
+
+    public void InsertNonFull(int key)
+    {
+        int i = KeyCount - 1;
+
+        if (IsLeaf)
+        {
+            while (i >= 0 && Keys[i] > key)
+            {
+                Keys[i + 1] = Keys[i];
+                i--;
+            }
+
+            Keys[i + 1] = key;
+            KeyCount++;
+        }
+        else
+        {
+            while (i >= 0 && Keys[i] > key)
+                i--;
+
+            if (Children[i + 1].KeyCount == 2 * T - 1)
+            {
+                SplitChild(i + 1, Children[i + 1]);
+
+                if (Keys[i + 1] < key)
+                    i++;
+
+
+            }
+
+            Children[i + 1].InsertNonFull(key);
+        }
+    }
+
+    public void SplitChild(int index, BTreeNode y)
+    {
+        BTreeNode z = new BTreeNode(y.T, y.IsLeaf);
+        z.KeyCount = T - 1;
+
+        for (int j = 0; j < T - 1; j++)
+            z.Keys[j] = y.Keys[j + T];
+
+        if (!y.IsLeaf)
+        {
+            for (int j = 0; j < T; j++)
+                z.Children[j] = y.Children[j + T];
+        }
+
+        for (int j = KeyCount; j >= index + 1; j--)
+            Children[j + 1] = Children[j];
+
+        Children[index + 1] = z;
+
+        for (int j = KeyCount - 1; j >= index; j--)
+            Keys[j + 1] = Keys[j];
+
+        Keys[index] = y.Keys[T - 1];
+        KeyCount++;
+        y.KeyCount = T - 1;
+    }
+}
+
+class BTree
+{
+    public BTreeNode Root;
+    public int T;
+
+    public BTree(int t)
+    {
+        Root = null;
+        T = t;
+    }
+
+    public void Insert(int key)
+    {
+        if (Root == null)
+        {
+            Root = new BTreeNode(T, true);
+            Root.Keys[0] = key;
+            Root.KeyCount = 1;
+        }
+
+        else
+        {
+            if (Root.KeyCount == 2 * T - 1)
+            {
+                BTreeNode s = new BTreeNode(T, false);
+                s.Children[0] = Root;
+                s.SplitChild(0, Root);
+
+                int i = 0;
+                if (s.Keys[0] < key)
+                    i++;
+
+                s.Children[i].InsertNonFull(key);
+                Root = s;
+            }
+
+            else
+            {
+                Root.InsertNonFull(key);
+            }
+        }
+    }
+
+    public void Transverse()
+    {
+        if (Root != null)
+            Root.Transverse();
+        else
+            Console.WriteLine("Tree is empty");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter minimum degree (t) of B-tree: ");
+        int t = int.Parse(Console.ReadLine());
+
+        BTree tree = new BTree(t);
+
+        Console.WriteLine("Enter ints to insert (type end at end)");
+        while (true)
+        {
+            string input = Console.ReadLine();
+            if (input.ToLower() == "end")
+                break;
+
+            if (int.TryParse(input, out int value))
+                tree.Insert(value);
+
+            else
+                Console.WriteLine("Invalid");
+        }
+
+        Console.WriteLine("In order transversal of B-tree: ");
+        tree.Transverse();
+    }
+}

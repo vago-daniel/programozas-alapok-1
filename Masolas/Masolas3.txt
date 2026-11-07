@@ -1,0 +1,120 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime;
+
+namespace Product
+{
+    class Product
+    {
+        public string Name { get; set;  }
+
+        public double Price { get; set;  }
+
+        public Product(string name, double price)
+        {
+            Name = name;
+            Price = price;
+        }
+
+        public Product Clone()
+        {
+            return new Product(this.Name, this.Price);
+
+        }
+
+        public override string ToString()
+        {
+            return $"Name: {Name}, Price: {Price:C2}";
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Console.WriteLine("Product List: ");
+            List<Product> originalList = GetProductListFromUser();
+
+            List<Product> shallowcopy = new List<Product>(originalList);
+
+            List<Product> deepcopy = new List<Product>();
+            foreach (Product p in originalList)
+            {
+                deepcopy.Add(p.Clone());
+            }
+
+            Console.WriteLine("\nInitial Lists: ");
+            DisplayList("Original List", originalList);
+            DisplayList("Shallow Copy", shallowcopy);
+            DisplayList("Deep Copy", deepcopy);
+
+            Console.WriteLine("\n Modify the original list...");
+
+            if (originalList.Count > 0)
+            {
+                Console.WriteLine($"Current first Product: {originalList[0].Name}");
+                Console.WriteLine("Enter new name for the first product: ");
+                originalList[0].Name = Console.ReadLine();
+            }
+
+            Console.WriteLine("\nAdd a new product:");
+            Product newProduct = GetSingleProductFromUser();
+            originalList.Add(newProduct);
+
+            Console.WriteLine("\n Final Lists: ");
+
+            DisplayList("Original List Modified", originalList);
+            DisplayList("Shallow Copy", shallowcopy);
+            DisplayList("Deep Copy", deepcopy);
+
+        }
+
+        static List<Product> GetProductListFromUser()
+        {
+            List<Product> products = new List<Product>();
+            Console.Write("How many products?: ");
+            int count;
+
+            while (!int.TryParse(Console.ReadLine(), out count) || count <= 0)
+            {
+                Console.WriteLine("Enter a valid positive number!");
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                Console.WriteLine($"\nProduct {i + 1}: ");
+                products.Add(GetSingleProductFromUser());
+            }
+
+            return products;
+        }
+
+        static Product GetSingleProductFromUser()
+        {
+            Console.Write("Product name: ");
+            string name = Console.ReadLine();
+
+            Console.Write("Price: ");
+            double price;
+
+            while (!double.TryParse(Console.ReadLine(), out price) || price < 0)
+            {
+                Console.Write("Enter valid number!");
+
+
+            }
+
+            return new Product(name, price);
+        }
+
+        static void DisplayList(string title, List<Product> list)
+        {
+            Console.WriteLine($"--- {title} ---");
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                Console.WriteLine($"[{i + 1}], {list[i]}");
+            }
+        }
+    }
+}

@@ -1,0 +1,171 @@
+using System;
+using System.ComponentModel.Design;
+
+class Node
+{
+    public int Data;
+    public Node Left, Right;
+
+    public Node(int value)
+    {
+        Data = value;
+        Left = Right = null;
+    }
+}
+
+class BinarySearchTree
+{
+    public Node Root;
+    public void Insert(int value)
+    {
+        Root = InsertRecursive(Root, value);
+    }
+
+    private Node InsertRecursive(Node root, int value)
+    {
+        if (root == null)
+        {
+            return new Node(value);
+        }
+
+        if (value < root.Data)
+            root.Left = InsertRecursive(root.Left, value);
+        else if (value > root.Data)
+            root.Right = InsertRecursive(root.Right, value);
+
+        return root;
+    }
+
+    public void Delete(int value)
+    {
+        Root = DeleteRecursive(Root, value);
+    }
+
+    private Node DeleteRecursive(Node root, int value)
+    {
+        if (root == null)
+            return null;
+
+        if (value < root.Data)
+            root.Left = DeleteRecursive(root.Left, value);
+        else if (value > root.Data)
+            root.Right = DeleteRecursive(root.Right, value);
+        else
+        {
+            if (root.Left == null && root.Right == null)
+                return null;
+
+            if (root.Left == null)
+                return root.Right;
+            else if (root.Right == null)
+                return root.Left;
+
+            Node minNode = FindMin(root.Right);
+            root.Data = minNode.Data;
+            root.Right = DeleteRecursive(root.Right, minNode.Data);
+        }
+
+        return root;
+    }
+
+    private Node FindMin(Node root)
+    {
+        while (root.Left != null)
+        {
+            root = root.Left;
+        }
+        return root;
+    }
+
+    public void Inorder(Node root)
+    {
+        if (root == null)
+            return;
+
+        Inorder(root.Left);
+        Console.Write(root.Data + " ");
+        Inorder(root.Right);
+    }
+
+    public void FreeTree()
+    {
+        Root = null;
+        Console.WriteLine("The entire tree has been wiped");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        BinarySearchTree bst = new BinarySearchTree();
+        string option;
+
+        do
+        {
+            Console.WriteLine("\n Binary Search Tree Menu ");
+            Console.WriteLine("1. Insert Numbers");
+            Console.WriteLine("2. Display Inorder transversal");
+            Console.WriteLine("3. Delete Number");
+            Console.WriteLine("4. Free the entire tree");
+            Console.WriteLine("5. Exit");
+            Console.WriteLine("Choose an option");
+            option = Console.ReadLine();
+
+            switch (option)
+            {
+                case "1":
+                    Console.Write("Enter numbers separatedd by space: ");
+                    string input = Console.ReadLine();
+                    string[] parts = input.Split(' ');
+
+                    foreach (string part in parts)
+                    {
+                        if (int.TryParse(part, out int num))
+                        {
+                            bst.Insert(num);
+                            Console.WriteLine($"Inserted {num}");
+                        }
+
+                        else
+                        {
+                            Console.WriteLine($"Invalid Number : {part}");
+                        }
+                    }
+                    break;
+
+                case "2":
+                    Console.WriteLine("Inorder Transversal (sorted values): ");
+                    bst.Inorder(bst.Root);
+                    Console.WriteLine();
+                    break;
+
+                case "3":
+                    Console.WriteLine("Enter a numbr to delete: ");
+                    if (int.TryParse(Console.ReadLine(), out int toDelete))
+                    {
+                        bst.Delete(toDelete);
+                        Console.WriteLine($"Deleted (if existed): {toDelete}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid input. ");
+                    }
+                    break;
+
+                case "4":
+                    bst.FreeTree();
+                    break;
+
+                case "5":
+                    Console.WriteLine("Exiting...");
+                    break;
+
+                default:
+                    Console.WriteLine("Invalid choice, please select a number between 1-5");
+                    break;
+
+            }
+        } while (option != "5");
+    }
+}

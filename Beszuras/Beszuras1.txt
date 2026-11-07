@@ -1,0 +1,85 @@
+using System;
+using System.Security.AccessControl;
+
+class Node
+{
+    public int Data;
+    public Node Left, Right;
+
+    public Node(int data)
+    {
+        Data = data;
+        Left = Right = null;
+    }
+}
+
+class BinaryTreeSearch
+{
+    public Node Root;
+
+    public void Insert(int value)
+    {
+        Root = InsertRecursive(Root, value);
+    }
+
+    private Node InsertRecursive(Node root, int value)
+    {
+        if (root == null)
+        {
+            return new Node(value);
+        }
+
+        if (value < root.Data)
+        {
+            root.Left = InsertRecursive(root.Left, value);
+        }
+        else if (value > root.Data)
+        {
+            root.Right = InsertRecursive(root.Right, value);
+        }
+
+        return root;
+    }
+
+    public void Inorder(Node root)
+    {
+        if (root != null)
+        {
+            Inorder(root.Left);
+            Console.Write(root.Data + " ");
+            Inorder(root.Right);
+        }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        BinaryTreeSearch bst = new BinaryTreeSearch();
+        Console.WriteLine("Enter numbers to insert into the BST. Type 'end' to finish");
+
+        while (true)
+        {
+            Console.Write("Enter number or end: ");
+            string input = Console.ReadLine();
+
+            if (input.ToLower() == "end")
+            {
+                break;
+            }
+
+            if (int.TryParse(input, out int number))
+            {
+                bst.Insert(number);
+            }
+            else
+            {
+                Console.WriteLine("Invalid numero");
+            }
+        }
+
+        Console.WriteLine("\nInorder traversal (sorted numeros): ");
+        bst.Inorder(bst.Root);
+    }
+}

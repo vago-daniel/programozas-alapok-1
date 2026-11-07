@@ -1,0 +1,31 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("How many numbers do you want to compare?: ");
+        int compare = int.Parse(Console.ReadLine());
+
+        if (compare <= 0)
+        {
+            Console.WriteLine("You need to enter at least 1 number.");
+            return;
+        }
+
+        int min = int.MaxValue;
+
+        for (int i = 1; i <= compare; i++)
+        {
+            Console.Write($"Enter number {i}: ");
+            int number = int.Parse(Console.ReadLine());
+
+            if (number < min)
+            {
+                min = number;
+            }
+        }
+
+        Console.WriteLine($"Min: {min}");
+    }
+}

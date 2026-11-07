@@ -1,0 +1,35 @@
+using System;
+
+class kivalogatas4
+{
+    static void Main()
+    {
+        Console.WriteLine("Add meg az életkorod: ");
+        int age = int.Parse(Console.ReadLine());
+
+        if (age <= 0)
+        {
+            Console.WriteLine("ERROR");
+        }
+        else if (age < 5)
+        {
+            Console.WriteLine("Ingyenes");
+        }
+        else if (age <= 12)
+        {
+            Console.WriteLine("1000 HUF");
+        }
+        else if (age <= 17)
+        {
+            Console.WriteLine("1500 HUF");
+        }
+        else if (age <= 64)
+        {
+            Console.WriteLine("2000");
+        }
+        else if (age > 64)
+        {
+            Console.WriteLine("1200 (Senior discount)");
+        }
+    }
+}

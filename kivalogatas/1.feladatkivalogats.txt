@@ -1,0 +1,44 @@
+using System;
+
+namespace meres
+{
+    class program
+    {
+        static void Main()
+        {
+            Console.WriteLine("Hanyas méreted van?");
+            Console.WriteLine("Mellbőség: ");
+            int chest = int.Parse(Console.ReadLine());
+
+            if (chest <= 0)
+            {
+                Console.WriteLine("Invalid");
+            }
+            else if (chest <= 85)
+            {
+                Console.WriteLine("XXS");
+            }
+            else if (chest <= 95)
+            {
+                Console.WriteLine("S");
+            }
+            else if (chest <= 105)
+            {
+                Console.WriteLine("M");
+            }
+            else if (chest <= 115)
+            {
+                Console.WriteLine("L");
+            }
+            else if (chest <= 125)
+            {
+                Console.WriteLine("XL");
+            }
+            else if (chest > 126)
+            {
+                Console.WriteLine("XXl");
+            }
+
+        }
+    }
+}

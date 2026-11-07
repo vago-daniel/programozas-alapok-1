@@ -1,0 +1,92 @@
+using System;
+
+namespace ZooInheritance
+{
+    class Animal
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+
+        public Animal(string name, int age)
+        {
+            Name = name;
+            Age = age;
+        }
+
+        public virtual void DisplayInfo()
+        {
+            Console.WriteLine($"Animal name: {Name}, age: {Age}");
+        }
+    }
+
+    class Lion : Animal
+    {
+        public double ManeSize { get; set; }
+
+        public Lion(string name, int age, double maneSize) : base(name, age)
+        {
+            ManeSize = maneSize;
+        }
+
+        public override void DisplayInfo()
+        {
+            Console.WriteLine($"Lion name: {Name}, lion age: {Age}, Mane size: {ManeSize} cm");
+
+        }
+    }
+
+    class Elephant : Animal
+    {
+        public double TuskLength { get; set; }
+
+        public Elephant(string name, int age, double tuskLength) : base (name, age)
+        {
+            TuskLength = tuskLength;
+        }
+
+        public override void DisplayInfo()
+        {
+            Console.WriteLine($"Elephant name: {Name}, age: {Age}, Tusk: {TuskLength}");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Enter details for Lion: ");
+            Console.Write("Name: ");
+            string lionName = Console.ReadLine();
+
+            Console.Write("Age: ");
+            int lionAge = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("Mane Size in cm: ");
+            double maneSize = double.Parse(Console.ReadLine());
+
+            Lion lion = new Lion(lionName, lionAge, maneSize);
+
+            Console.WriteLine("\n Enter details for an Elephant: ");
+            Console.Write("name: ");
+            string elephantName = Console.ReadLine();
+
+            Console.Write("Age: ");
+            int elephantAge = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("Tusk in cm: ");
+            double tuskLength = double.Parse(Console.ReadLine());
+
+            Elephant elephant = new Elephant(elephantName, elephantAge, tuskLength);
+
+            Console.WriteLine("\nAnimal Information: ");
+
+            Animal a;
+
+            a = lion;
+            a.DisplayInfo();
+
+            a = elephant;
+            a.DisplayInfo();
+        }
+    }
+}

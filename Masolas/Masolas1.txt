@@ -1,0 +1,76 @@
+using System;
+using System.Collections.Generic;
+
+namespace Copymethod
+{
+    class Student
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+
+        public Student( string name, int age)
+        {
+            Name = name;
+            Age = age;
+        }
+
+        public Student Clone()
+        {
+            return new Student(this.Name, this.Age);
+        }
+
+        public override string ToString()
+        {
+            return $"name: {Name}, age: {Age}";
+        }
+    }
+
+    class Program
+    {
+       
+        static void Main(string[] args)
+        {
+
+            List<Student> originalList = new List<Student>
+            {
+                new Student("Alice", 20),
+                new Student("Bob", 22)
+            };
+
+            Console.WriteLine("Original List: ");
+            DisplayList(originalList);
+
+            List<Student> shallowCopy = new List<Student>(originalList);
+
+            List<Student> deepCopy = new List<Student>();
+            foreach (var student in originalList)
+            {
+                deepCopy.Add(student.Clone());
+            }
+
+            originalList[0].Name = "Alex";
+            originalList.Add(new Student("Carol", 20));
+
+            Console.WriteLine("\nMódosíott lista: ");
+
+            Console.WriteLine("\nEredeti Lista: ");
+            DisplayList(originalList);
+
+            Console.WriteLine("\nShallow Copy: ");
+            DisplayList(deepCopy);
+
+            Console.WriteLine("\nDeep Copy: ");
+            DisplayList(deepCopy);
+
+
+        }
+        static void DisplayList<T>(List<T> lista)
+        {
+            foreach (var student in lista)
+            {
+                Console.WriteLine(student);
+            }
+        }
+    }
+
+}

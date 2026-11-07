@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class metszet5
+{
+    static void Main()
+    {
+        Console.WriteLine("Add meg az első halmaz elemeit szóközzel elválasztva: ");
+        string[] input1 = Console.ReadLine().Split(' ');
+        List<int> A = input1.Select(int.Parse).ToList();
+
+        Console.WriteLine("Add meg az második halmaz elemeit szóközzel elválasztva: ");
+        string[] input2 = Console.ReadLine().Split(' ');
+        List<int> B = input2.Select(int.Parse).ToList();
+
+        List<int> metszet = A.Intersect(B).ToList();
+
+        Console.WriteLine("\nA két halmaz metszete: ");
+        if (metszet.Count > 0)
+        {
+            foreach (int elem in metszet)
+            {
+                Console.Write(elem + " ");
+            }
+        
+        }
+        else
+        {
+            Console.WriteLine("Nincs közös elem");
+        }
+    }
+}

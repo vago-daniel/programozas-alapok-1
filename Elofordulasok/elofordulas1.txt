@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+
+class Elofordulas
+{
+    static void Main()
+    {
+        List<string> szavak = new List<string>
+        {
+            "alma", "körte", "alma", "szilva", "barack", "körte", "alma"
+        };
+
+        Dictionary<string, int> elofordulasok = new Dictionary<string, int>();
+
+        foreach (string szo in szavak)
+        {
+            if (elofordulasok.ContainsKey(szo))
+            {
+                elofordulasok[szo]++;
+            }
+            else
+            {
+                elofordulasok[szo] = 1;
+            }
+        }
+        Console.WriteLine("SZóelőfordulások: ");
+        foreach (var par in elofordulasok)
+        {
+            Console.WriteLine($"{par.Key}: {par.Value}");
+        }
+
+    }
+}

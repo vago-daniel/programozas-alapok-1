@@ -1,0 +1,16 @@
+BTreeNode:
+kulcsok definiálása
+fokszám
+gyermekek
+kulcsok megszámlálása
+levél t/f
+
+értékek megadása
+
+Transverse(bejárás):
+for ciklusban
+ha nem levél, először a bal oldalt írja ki, majd a jobboldalt
+
+InsertNonFull:
+legutolso kulcs helyetol kezdi
+ha levél a csomópont: while ciklussal 

@@ -1,0 +1,101 @@
+using System;
+using System.Numerics;
+using System.Threading.Tasks.Dataflow;
+
+namespace ApplienceInheritage
+{
+    class Appliance
+    {
+        public string Brand { get; set; }
+        public int Power { get; set; }
+
+        public Appliance(string brand, int power)
+        {
+            Brand = brand;
+            Power = power;
+        }
+
+        public virtual void Displayinfo()
+        {
+            Console.WriteLine($"Appliance Brand {Brand}, powr: {Power}");
+        }
+
+
+    }
+
+    class WashingMachine : Appliance
+    {
+        public int DrumSize { get; set; }
+
+        public WashingMachine(string brand, int power ,int drumSize) : base(brand, power)
+        {
+            DrumSize = drumSize;
+        }
+
+        public override void Displayinfo()
+        {
+            Console.WriteLine($"Washing machine brand: {Brand}, power: {Power}W, Drum size: {DrumSize}L");
+
+
+        }
+    }
+
+    class Refrigerator : Appliance
+    {
+        public bool HasFreezer { get; set; }
+        public Refrigerator(string brand, int power, bool hasFreezer) 
+            : base(brand, power)
+        {
+            HasFreezer = hasFreezer;
+        }
+
+        public override void Displayinfo()
+        {
+            string freezerInfo = HasFreezer ? "with freezer" : "no freezer";
+            Console.WriteLine($"Refrigerator brand: {Brand}, power: {Power}W, {freezerInfo}");
+
+
+        }
+
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Enter washing machine details: ");
+            Console.Write("Brand: ");
+            string wmBrand = Console.ReadLine();
+
+            Console.Write("Power(watts): ");
+            int wmPower = int.Parse(Console.ReadLine());
+
+            Console.Write("Drum size(liters): ");
+            int drumSize = int.Parse(Console.ReadLine());
+
+            WashingMachine wm = new WashingMachine(wmBrand, wmPower, drumSize);
+
+            Console.WriteLine("\nEnter Refrigerator details: ");
+            Console.Write("Brand: ");
+            string rfBrand = Console.ReadLine();
+
+            Console.Write("Power(watts): ");
+            int rfPower = int.Parse(Console.ReadLine());
+
+            Console.Write("Has a freezer? (true/false): ");
+            bool hasFreezer = bool.Parse(Console.ReadLine());
+
+            Refrigerator rf = new Refrigerator(rfBrand, rfPower, hasFreezer);
+
+            Console.WriteLine("\nAppliance info \n");
+
+            Appliance a;
+
+            a = wm;
+            a.Displayinfo();
+
+            a = rf;
+            a.Displayinfo();
+        }
+    }
+}

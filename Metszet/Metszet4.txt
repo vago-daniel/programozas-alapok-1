@@ -1,0 +1,42 @@
+using System;
+
+class Metszet4
+{
+    static void Main()
+    {
+        string[] categories = { "Cardio", "Strength", "Flexibility" };
+        int[] minutes = new int[3];
+        int totalminutes = 0;
+    
+        for (int i = 0; i < categories.Length; i++)
+        {
+            Console.WriteLine($"Enter weekly minutes of {categories[i]}: ");
+            minutes[i] = int.Parse(Console.ReadLine());
+            totalminutes += minutes[i];
+
+        }
+
+        if (minutes[0] < 75)
+            Console.WriteLine("Do more cardio");
+        if (minutes[1] < 60)
+            Console.WriteLine("Lift harder");
+        if (minutes[0] < 30)
+            Console.WriteLine("Do more stretch");
+
+        Console.WriteLine($"\nTotal weekly exercise: {totalminutes} minutes");
+
+        if (totalminutes < 150)
+        {
+            Console.WriteLine("Move more");
+        }
+        else if (totalminutes <= 300)
+        {
+            Console.WriteLine("Great job! Keep movin'");
+        }
+        else
+        {
+            Console.WriteLine("Resoult: Amazing, you should get sum rest");
+        }
+
+    }
+}

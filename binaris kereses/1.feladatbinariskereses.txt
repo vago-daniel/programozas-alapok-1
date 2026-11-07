@@ -1,0 +1,58 @@
+using System;
+
+class Binariskereses1
+{
+    static void Main()
+    {
+        Console.WriteLine("Bináris keresés");
+
+        Console.WriteLine("Nevek száma:");
+
+        int n = int.Parse(Console.ReadLine());
+
+        string[] names = new string[n];
+        Console.WriteLine("ABC sorrendben a nevek:");
+
+        for (int i = 0; i < n; i++)
+        {
+            Console.Write($"Name {i + 1}:");
+            names[i] = Console.ReadLine();
+        }
+
+        Console.Write("Melyik nevet keresed?: ");
+        string target = Console.ReadLine();
+
+        int left = 0;
+        int right = n - 1;
+        int foundIndex = -1;
+
+        while (left <=right)
+        {
+            int mid = (left + right) / 2;
+            int comparison = string.Compare(names[mid], target, StringComparison.OrdinalIgnoreCase);
+
+            if (comparison == 0)
+            {
+                foundIndex = mid;
+                break;
+            }
+            else if (comparison < 0)
+            {
+                left = mid + 1;
+            }
+            else
+            {
+                right = mid + 1;
+            }
+        }
+
+        if (foundIndex != -1)
+        {
+            Console.WriteLine($"name\"{target}\" found at index {foundIndex}.");
+        }
+        else
+        {
+            Console.WriteLine($"name \"{target}\" not found.");
+        }
+    }
+}

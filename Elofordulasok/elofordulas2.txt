@@ -1,0 +1,32 @@
+using System;
+using System.Collections.Generic;
+
+class elofordulasok2
+{
+    static void Main()
+    {
+        List<string> szavak = new List<string>
+        {
+            "kutya", "macska", "kutya", "egér", "macska", "kutya"
+        };
+        Dictionary<string, int> elofordulasok = new Dictionary<string, int>() ;
+
+        foreach (string szo in szavak)
+        {
+            if (elofordulasok.ContainsKey(szo))
+            {
+                elofordulasok[szo]++;
+            }
+            else
+            {
+                elofordulasok[szo] = 1;
+            }
+        }
+        Console.WriteLine("szoelofordulasok: ");
+
+        foreach (var par in elofordulasok)
+        {
+            Console.WriteLine($"{par.Key}: {par.Value}");
+        }
+    }
+}

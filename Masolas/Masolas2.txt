@@ -1,0 +1,113 @@
+using System;
+using System.Collections.Generic;
+
+namespace CopyComparison
+{
+    class Student
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+
+        public Student(string name, int age)
+        {
+            Name = name;
+            Age = age;
+        }
+
+        public Student Clone()
+        {
+            return new Student(this.Name, this.Age);
+        }
+
+        public override string ToString()
+        {
+            return $"Name: {Name}, age: {Age}";
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            Console.WriteLine("Eredeti tanuló lista: ");
+            List<Student> originalList = GetStudentListFromUser();
+
+            List<Student> shallowcopy = new List<Student>();
+
+            List<Student> deepcopy = new List<Student>();
+            foreach (var student in originalList)
+            {
+                deepcopy.Add(student.Clone());
+            }
+
+            DisplayList("Eredeti Lista", originalList);
+            DisplayList("Shallow Copy", shallowcopy);
+            DisplayList("Deep Copy", deepcopy);
+
+            Console.WriteLine("\n Módosítsuk az eredeti listát. ");
+
+            if (originalList.Count > 0)
+            {
+                Console.WriteLine($"\nAz első diák nevét változtatjuk: {originalList[0].Name}");
+                Console.WriteLine("Add meg az első diák nevét: ");
+
+                originalList[0].Name = Console.ReadLine();
+            }
+
+            Console.WriteLine("\n Adj hozzá egy új diákot az eredeti listához: ");
+            Student newStudent = GetSingleStudentFromUser();
+            originalList.Add(newStudent);
+
+            DisplayList("Módosított eredeti lista", originalList);
+            DisplayList("Shallow Copy módosítás ", shallowcopy);
+            DisplayList("Deep Copy módosítás", deepcopy);
+        }
+
+        static List<Student> GetStudentListFromUser()
+        {
+            List<Student> students = new List<Student>();
+
+            Console.Write("Mennyi diákot szeretnél beírni?: ");
+            int count;
+
+            while (!int.TryParse(Console.ReadLine(), out count) || count <= 0)
+            {
+                Console.Write("Adj meg valid pozitív számot: ");
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                Console.WriteLine($"\nDiák {i + 1}: ");
+                students.Add(GetSingleStudentFromUser());
+            }
+
+            return students;
+        }
+
+        static Student GetSingleStudentFromUser()
+        {
+            Console.Write(" Name: ");
+            string name = Console.ReadLine();
+
+            Console.Write("Age: ");
+            int age;
+
+            while (!int.TryParse(Console.ReadLine(), out age) || age < 0)
+            {
+                Console.Write("Enter valid age: ");
+            }
+
+            return new Student(name, age);
+
+        }
+
+        static void DisplayList(string title, List<Student> list)
+        {
+            Console.WriteLine($"\n--- {title} ---");
+            for (int i = 0; i < list.Count; i++)
+            {
+                Console.WriteLine($"[{i + 0}] {list[i]}");
+            }
+        }
+    }
+}
