@@ -1,0 +1,107 @@
+using System;
+using System.Collections.Generic;
+using System.Net;
+
+class Graph
+{
+    private int vertexCount;
+    private List<int>[] adjacencyList;
+
+    public Graph(int verticles)
+    {
+        vertexCount = verticles;
+        adjacencyList = new List<int>[vertexCount];
+
+        for (int i = 0; i < verticles; i++)
+        {
+            adjacencyList[i] = new List<int>();
+        }
+    }
+
+    public void AddEdge(int source, int destination)
+    {
+        adjacencyList[source].Add(destination);
+    }
+
+    public void Topologicalsort()
+    {
+        int[] indegree = new int[vertexCount];
+
+        for (int i = 0; i < vertexCount; i++)
+        {
+            foreach (int neighbor in adjacencyList[i])
+            {
+                indegree[neighbor]++;
+            }
+        }
+
+        Queue<int> queue = new Queue<int>();
+        for (int i = 0; i < vertexCount; i++)
+        {
+            if (indegree[i] == 0)
+            {
+                queue.Enqueue(i);
+
+
+            }
+        }
+
+        List<int> result = new List<int>();
+        int processedcount = 0;
+
+        while (queue.Count > 0)
+        {
+            int current = queue.Dequeue();
+            result.Add(current);
+
+            foreach (int neighbor in adjacencyList[current])
+            {
+                indegree[neighbor]--;
+
+                if (indegree[neighbor] == 0)
+                {
+                    queue.Enqueue(neighbor);
+                }
+            }
+
+            processedcount++;
+        }
+
+        if (processedcount != vertexCount)
+        {
+            Console.WriteLine("\nCycle detcted. Topological sort is not possible.");
+        }
+        else
+        {
+            Console.WriteLine("\n Topological sort order:");
+            Console.WriteLine(string.Join(" -> ", result));
+        }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Enter number of verticles: ");
+        int verticles = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter number of edges: ");
+        int edges = int.Parse(Console.ReadLine());
+
+        Graph graph = new Graph(verticles);
+
+        Console.WriteLine("Enter each edge in the format: from to: ");
+        for (int i = 0; i < edges; i++)
+        {
+            Console.Write($"edge {i + 1}: ");
+            string[] input = Console.ReadLine().Split();
+
+            int from = int.Parse(input[0]);
+            int to = int.Parse(input[1]);
+            graph.AddEdge(from, to);
+        }
+
+        graph.Topologicalsort();
+    }
+}
